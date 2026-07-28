@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="qrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)" stroke="#38bdf8" stroke-width="8" stroke-opacity="0.3"/>
+
+  <!-- Outer Corner Positioning Squares -->
+  <!-- Top Left -->
+  <rect x="80" y="80" width="128" height="128" rx="24" fill="none" stroke="url(#qrGrad)" stroke-width="24"/>
+  <rect x="120" y="120" width="48" height="48" rx="12" fill="#38bdf8"/>
+
+  <!-- Top Right -->
+  <rect x="304" y="80" width="128" height="128" rx="24" fill="none" stroke="url(#qrGrad)" stroke-width="24"/>
+  <rect x="344" y="120" width="48" height="48" rx="12" fill="#38bdf8"/>
+
+  <!-- Bottom Left -->
+  <rect x="80" y="304" width="128" height="128" rx="24" fill="none" stroke="url(#qrGrad)" stroke-width="24"/>
+  <rect x="120" y="344" width="48" height="48" rx="12" fill="#38bdf8"/>
+
+  <!-- Data Modules & Accent Grid -->
+  <rect x="232" y="80" width="40" height="40" rx="8" fill="#e2e8f0"/>
+  <rect x="232" y="168" width="40" height="40" rx="8" fill="#38bdf8"/>
+  <rect x="80" y="232" width="40" height="40" rx="8" fill="#e2e8f0"/>
+  <rect x="168" y="232" width="40" height="40" rx="8" fill="#38bdf8"/>
+
+  <rect x="232" y="232" width="48" height="48" rx="12" fill="#38bdf8"/>
+  <rect x="304" y="232" width="40" height="40" rx="8" fill="#e2e8f0"/>
+  <rect x="392" y="232" width="40" height="40" rx="8" fill="#38bdf8"/>
+
+  <rect x="232" y="304" width="40" height="40" rx="8" fill="#e2e8f0"/>
+  <rect x="304" y="304" width="40" height="40" rx="8" fill="#38bdf8"/>
+  <rect x="392" y="304" width="40" height="40" rx="8" fill="#e2e8f0"/>
+
+  <rect x="232" y="392" width="40" height="40" rx="8" fill="#38bdf8"/>
+  <rect x="304" y="392" width="40" height="40" rx="8" fill="#e2e8f0"/>
+  <rect x="392" y="392" width="40" height="40" rx="8" fill="#38bdf8"/>
+</svg>

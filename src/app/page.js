@@ -92,7 +92,7 @@ export default function Home() {
           <div className="text-center space-y-3 max-w-3xl mx-auto">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold">
               <Zap className="w-3.5 h-3.5" />
-              <span>Next-Gen Bulk & Custom QR Code Engine</span>
+              <span>Bulk & Custom QR Code Studio</span>
             </div>
             
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -142,7 +142,7 @@ export default function Home() {
             <ShieldCheck className="w-4 h-4 text-cyan-400" />
             <span>100% Client-Side Processing • Your Data Never Leaves Your Browser</span>
           </div>
-          <p>© {new Date().getFullYear()} QR Craft Pro. Next.js & React Studio.</p>
+          <p>© {new Date().getFullYear()} QR Craft Pro. All rights reserved.</p>
         </div>
       </footer>
 
