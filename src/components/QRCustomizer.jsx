@@ -41,12 +41,12 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
   };
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 backdrop-blur-xl shadow-xl space-y-6">
+    <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 sm:p-6 backdrop-blur-xl shadow-xl space-y-6">
       
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+      <div className="flex items-center justify-between border-b border-slate-800 pb-3.5">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+          <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
             <Sliders className="w-5 h-5" />
           </div>
           <div>
@@ -66,7 +66,7 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
               logoSize: 45,
             })
           }
-          className="flex items-center space-x-1 text-xs text-slate-400 hover:text-cyan-400 transition"
+          className="flex items-center space-x-1 text-xs text-slate-400 hover:text-cyan-400 transition min-h-[36px] px-2"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Reset</span>
@@ -78,7 +78,7 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
         <label className="text-xs font-semibold text-slate-300 mb-2.5 flex items-center gap-1.5">
           <Palette className="w-3.5 h-3.5 text-cyan-400" /> Color Presets
         </label>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {PRESET_COLORS.map((preset, idx) => (
             <button
               key={idx}
@@ -89,17 +89,17 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
                   bgColor: preset.bg,
                 }))
               }
-              className={`p-2 rounded-xl border flex flex-col items-center gap-1 transition-all ${
+              className={`p-2.5 rounded-xl border flex flex-col items-center gap-1.5 transition-all min-h-[50px] active:scale-97 ${
                 styleConfig.fgColor === preset.fg && styleConfig.bgColor === preset.bg
-                  ? 'border-cyan-400 bg-cyan-950/40 shadow-sm'
-                  : 'border-slate-800 bg-slate-950/40 hover:border-slate-700'
+                  ? 'border-cyan-400 bg-cyan-950/50 shadow-sm'
+                  : 'border-slate-800 bg-slate-950/50 hover:border-slate-700'
               }`}
             >
               <div className="w-full h-5 rounded-md flex overflow-hidden border border-slate-700">
                 <div className="w-1/2 h-full" style={{ backgroundColor: preset.fg }} />
                 <div className="w-1/2 h-full" style={{ backgroundColor: preset.bg }} />
               </div>
-              <span className="text-[10px] font-medium text-slate-400 truncate w-full text-center">
+              <span className="text-[10px] font-medium text-slate-300 truncate w-full text-center">
                 {preset.label}
               </span>
             </button>
@@ -108,12 +108,12 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
       </div>
 
       {/* Custom Color Pickers */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="text-xs font-semibold text-slate-300 mb-1.5 block">
             Foreground Color
           </label>
-          <div className="flex items-center space-x-2 bg-slate-950 p-2 rounded-xl border border-slate-800">
+          <div className="flex items-center space-x-2.5 bg-slate-950 p-2.5 rounded-xl border border-slate-800 min-h-[46px]">
             <input
               type="color"
               value={styleConfig.fgColor}
@@ -133,7 +133,7 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
           <label className="text-xs font-semibold text-slate-300 mb-1.5 block">
             Background Color
           </label>
-          <div className="flex items-center space-x-2 bg-slate-950 p-2 rounded-xl border border-slate-800">
+          <div className="flex items-center space-x-2.5 bg-slate-950 p-2.5 rounded-xl border border-slate-800 min-h-[46px]">
             <input
               type="color"
               value={styleConfig.bgColor}
@@ -156,7 +156,7 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
           <span className="flex items-center gap-1.5">
             <ImageIcon className="w-3.5 h-3.5 text-cyan-400" /> Center Logo Overlay
           </span>
-          <span className="text-[10px] text-slate-500">(Auto-scales inside QR)</span>
+          <span className="text-[10px] text-slate-500">(Auto-scaled)</span>
         </label>
         
         <div className="flex flex-wrap gap-2 mb-3">
@@ -167,9 +167,9 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
                 setCustomLogoFile(null);
                 setStyleConfig((p) => ({ ...p, logo: logoItem.src }));
               }}
-              className={`px-3 py-1.5 rounded-xl border text-xs font-medium flex items-center space-x-2 transition ${
+              className={`px-3 py-2 rounded-xl border text-xs font-medium flex items-center space-x-2 transition min-h-[40px] active:scale-97 ${
                 styleConfig.logo === logoItem.src && !customLogoFile
-                  ? 'border-cyan-400 bg-cyan-950/40 text-cyan-300'
+                  ? 'border-cyan-400 bg-cyan-950/60 text-cyan-300'
                   : 'border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -182,9 +182,9 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
         </div>
 
         {/* Custom Upload */}
-        <label className="flex items-center justify-center space-x-2 w-full p-2.5 rounded-xl border border-dashed border-slate-700 bg-slate-950/60 hover:bg-slate-950 hover:border-cyan-500/50 cursor-pointer transition">
-          <Upload className="w-4 h-4 text-cyan-400" />
-          <span className="text-xs text-slate-300">
+        <label className="flex items-center justify-center space-x-2 w-full p-3 rounded-xl border border-dashed border-slate-700 bg-slate-950/60 hover:bg-slate-950 hover:border-cyan-500/50 cursor-pointer transition min-h-[48px]">
+          <Upload className="w-4 h-4 text-cyan-400 shrink-0" />
+          <span className="text-xs text-slate-300 font-medium">
             {customLogoFile ? `Custom Logo: ${customLogoFile}` : 'Upload Custom Image Logo'}
           </span>
           <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
@@ -192,7 +192,7 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
       </div>
 
       {/* Resolution & Error Correction */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="text-xs font-semibold text-slate-300 mb-1.5 block">
             Export Size (px)
@@ -200,7 +200,7 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
           <select
             value={styleConfig.size}
             onChange={(e) => setStyleConfig((p) => ({ ...p, size: Number(e.target.value) }))}
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500"
+            className="w-full min-h-[46px] bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-500"
           >
             <option value={200}>200 x 200 (Compact)</option>
             <option value={300}>300 x 300 (Standard)</option>
@@ -216,7 +216,7 @@ export default function QRCustomizer({ styleConfig, setStyleConfig }) {
           <select
             value={styleConfig.level}
             onChange={(e) => setStyleConfig((p) => ({ ...p, level: e.target.value }))}
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500"
+            className="w-full min-h-[46px] bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-500"
           >
             <option value="L">Low (7% recovery)</option>
             <option value="M">Medium (15% recovery)</option>
